@@ -112,6 +112,49 @@ async def _delete_by_ref(message=None, chat_id=None, message_id=None) -> bool:
         return False
 
 
+# In-flight auto-deletions of error messages (kept referenced until done).
+_error_autodelete_tasks: set = set()
+
+# Seconds an error message (e.g. "call_6") stays visible before deletion.
+ERROR_AUTODELETE_DELAY_SECONDS = 5
+
+
+async def _delete_error_after_delay(message, chat_id, message_id, delay: int) -> None:
+    await asyncio.sleep(delay)
+    # _delete_by_ref swallows "already deleted" / "cannot be deleted" errors.
+    await _delete_by_ref(message, chat_id, message_id)
+
+
+def schedule_error_autodelete(message, delay: int = ERROR_AUTODELETE_DELAY_SECONDS):
+    """
+    Auto-delete ONE specific error message ``delay`` seconds after it was
+    sent, replied or edited (used for the "call_6" failed-to-switch-stream
+    error).
+
+    The deletion runs as a background asyncio task, so nothing that follows
+    (stream switching, callback handling, playback) is ever blocked while
+    waiting. Telegram errors such as "message already deleted" or
+    "cannot be deleted" are swallowed and never crash the bot.
+
+    Returns ``message`` unchanged, so callers can keep
+    ``return schedule_error_autodelete(await ...reply/edit...)`` patterns.
+    """
+    if message is None:
+        return None
+    chat_id = _message_chat_id(message)
+    message_id = _message_id(message)
+    try:
+        task = asyncio.get_running_loop().create_task(
+            _delete_error_after_delay(message, chat_id, message_id, delay)
+        )
+    except RuntimeError:
+        # No running event loop: leave the message alone instead of crashing.
+        return message
+    _error_autodelete_tasks.add(task)
+    task.add_done_callback(_error_autodelete_tasks.discard)
+    return message
+
+
 async def _delete_tracked_message(track: dict, keys: tuple[str, ...]) -> bool:
     message = track.get("mystic") if "mystic" in keys else None
     chat_id = None

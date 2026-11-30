@@ -65,6 +65,7 @@ from SWAGGYMUSIC.utils.stream.autoclear import auto_clean
 from SWAGGYMUSIC.utils.stream.autodelete import (
     delete_queue_message,
     keep_player_message,
+    schedule_error_autodelete,
 )
 
 from SWAGGYMUSIC.utils.stream.captions import play_caption
@@ -1482,8 +1483,10 @@ async def handle_skip_replay(
 
         except Exception:
 
-            return await callback.message.reply_text(
-                _["call_6"]
+            return schedule_error_autodelete(
+                await callback.message.reply_text(
+                    _["call_6"]
+                )
             )
 
         buttons = stream_markup(
@@ -1546,8 +1549,10 @@ async def handle_skip_replay(
 
         except Exception:
 
-            return await mystic.edit_text(
-                _["call_6"]
+            return schedule_error_autodelete(
+                await mystic.edit_text(
+                    _["call_6"]
+                )
             )
 
         try:
@@ -1581,8 +1586,10 @@ async def handle_skip_replay(
 
             if direct:
 
-                return await mystic.edit_text(
-                    _["call_6"]
+                return schedule_error_autodelete(
+                    await mystic.edit_text(
+                        _["call_6"]
+                    )
                 )
 
             try:
@@ -1599,14 +1606,18 @@ async def handle_skip_replay(
 
             except Exception:
 
-                return await mystic.edit_text(
-                    _["call_6"]
+                return schedule_error_autodelete(
+                    await mystic.edit_text(
+                        _["call_6"]
+                    )
                 )
 
             if not fallback_path:
 
-                return await mystic.edit_text(
-                    _["call_6"]
+                return schedule_error_autodelete(
+                    await mystic.edit_text(
+                        _["call_6"]
+                    )
                 )
 
             file_path = fallback_path
@@ -1630,8 +1641,10 @@ async def handle_skip_replay(
 
             except Exception:
 
-                return await mystic.edit_text(
-                    _["call_6"]
+                return schedule_error_autodelete(
+                    await mystic.edit_text(
+                        _["call_6"]
+                    )
                 )
 
         buttons = stream_markup(
@@ -1692,8 +1705,10 @@ async def handle_skip_replay(
 
         except Exception:
 
-            return await callback.message.reply_text(
-                _["call_6"]
+            return schedule_error_autodelete(
+                await callback.message.reply_text(
+                    _["call_6"]
+                )
             )
 
         buttons = stream_markup(
@@ -1773,8 +1788,10 @@ async def handle_skip_replay(
 
         except Exception:
 
-            return await callback.message.reply_text(
-                _["call_6"]
+            return schedule_error_autodelete(
+                await callback.message.reply_text(
+                    _["call_6"]
+                )
             )
 
         buttons = stream_markup(

@@ -48,6 +48,7 @@ from SWAGGYMUSIC.utils.stream.autodelete import (
     delete_player_message,
     delete_queue_message,
     keep_player_message,
+    schedule_error_autodelete,
 )
 from SWAGGYMUSIC.utils.stream.captions import play_caption
 from SWAGGYMUSIC.utils.stream.cards import schedule_stream_card
@@ -940,7 +941,9 @@ class Call:
                 try:
                     await self._play_stream(client, chat_id, dynamic_media_stream(link, video=video))
                 except Exception:
-                    return await app.send_message(original_chat_id, text=_["call_6"])
+                    return schedule_error_autodelete(
+                        await app.send_message(original_chat_id, text=_["call_6"])
+                    )
                 self._schedule_playback_watchdog(client, chat_id)
                 button = stream_markup(_, chat_id)
                 schedule_stream_card(chat_id=chat_id, original_chat_id=original_chat_id, videoid=videoid, user_id=requester_id, caption=play_caption(_, f"https://t.me/{app.username}?start=info_{videoid}", title, current.get("dur"), user, requester_id), button=button, markup="tg", track=current)
@@ -953,6 +956,8 @@ class Call:
                         await mystic.edit_text(_["call_6"], disable_web_page_preview=True)
                     except Exception:
                         pass
+                    else:
+                        schedule_error_autodelete(mystic)
                     if await self._discard_unplayable_queue_head(client, chat_id, "YouTube download returned no playable stream path", session):
                         return
                     continue
@@ -1002,7 +1007,9 @@ class Call:
                 try:
                     await self._play_stream(client, chat_id, dynamic_media_stream(videoid, video=video))
                 except Exception:
-                    return await app.send_message(original_chat_id, text=_["call_6"])
+                    return schedule_error_autodelete(
+                        await app.send_message(original_chat_id, text=_["call_6"])
+                    )
                 self._schedule_playback_watchdog(client, chat_id)
                 button = stream_markup(_, chat_id)
                 run = await app.send_photo(chat_id=original_chat_id, photo=config.STREAM_IMG_URL, caption=play_caption(_, config.SUPPORT_CHAT, title, current.get("dur"), user, requester_id), reply_markup=InlineKeyboardMarkup(button), has_spoiler=True)
@@ -1028,7 +1035,9 @@ class Call:
                 try:
                     await self._play_stream(client, chat_id, dynamic_media_stream(source, video=video))
                 except Exception:
-                    return await app.send_message(original_chat_id, text=_["call_6"])
+                    return schedule_error_autodelete(
+                        await app.send_message(original_chat_id, text=_["call_6"])
+                    )
                 self._schedule_playback_watchdog(client, chat_id)
                 if videoid == "telegram":
                     button = stream_markup(_, chat_id)

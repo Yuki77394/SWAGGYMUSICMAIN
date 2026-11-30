@@ -9,6 +9,7 @@ from SWAGGYMUSIC.utils.database import get_loop, group_assistant
 from SWAGGYMUSIC.utils.decorators import AdminRightsCheck
 from SWAGGYMUSIC.utils.inline import close_markup
 from SWAGGYMUSIC.utils.stream.autoclear import auto_clean
+from SWAGGYMUSIC.utils.stream.autodelete import schedule_error_autodelete
 
 
 async def _skip_tracks(message: Message, _, chat_id: int, amount: int = 1):
@@ -38,7 +39,7 @@ async def _skip_tracks(message: Message, _, chat_id: int, amount: int = 1):
         # JARVIS.play is decorated and may return None after reporting the
         # internal error. Do not stop/clear the call here, otherwise autoplay
         # gets destroyed on the last queued song.
-        return await message.reply_text(_["call_6"])
+        return schedule_error_autodelete(await message.reply_text(_["call_6"]))
 
 
 @app.on_message(

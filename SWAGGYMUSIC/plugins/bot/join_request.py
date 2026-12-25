@@ -1,20 +1,14 @@
-
-# =======================================================
-# 📩 JOIN REQUEST → PRIVATE WELCOME
-# Original code ©️ kirti Bots (kirtibots), MIT License
-# =======================================================
-
 import html
 import random
 
 from pyrogram import filters
+from pyrogram.enums import ButtonStyle, ParseMode
 from pyrogram.types import (
     CallbackQuery,
     ChatJoinRequest,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
 )
-from pyrogram.enums import ButtonStyle
 
 import config
 from SWAGGYMUSIC import app
@@ -48,14 +42,26 @@ async def join_request_welcome(client, request: ChatJoinRequest):
         )
 
         caption = (
-            f"<b>❏ ˹ᴡєʟᴄᴏϻє, {user.mention} 🇮🇳˼</b>\n\n"
-            f"˹ʏᴏᴜʀ ʀєǫᴜєsᴛ ᴛᴏ ᴊᴏɪη "
-            f"<b>{group_title}</b> ʜᴧs ʙєєη ʀєᴄєɪᴠᴇᴅ˼ ✅\n\n"
-            f"˹єηᴊσʏ ᴜηʟɪϻɪᴛєᴅ ϻᴜsɪᴄ ᴧηᴅ ᴠɪʙєs˼ 🎧\n\n"
-            f"❏ ʜɪɢʜ ǫᴜᴧʟɪᴛʏ ϻᴜsɪᴄ 🎶\n"
-            f"❏ ғᴧsᴛ & sϻᴏᴏᴛʜ ᴘʟᴧʏʙᴧᴄᴋ ♡\n"
-            f"❏ sᴛᴧʙʟє ϻᴜsɪᴄ єxᴘєʀɪєηᴄє ✨\n\n"
-            f"˹ᴜsє /start ᴛᴏ ʙєɢɪη˼"
+            f'<tg-emoji emoji-id="5983342699816685361">👑</tg-emoji> '
+            f'<b><tg-emoji emoji-id="5983208078361761545">˹</tg-emoji>'
+            f'ᴡєʟᴄᴏϻє, {user.mention}˼</b>\n\n'
+
+            f'⚡️<b><tg-emoji emoji-id="5983208078361761545">˹</tg-emoji>'
+            f'ʏᴏᴜʀ ʀєǫᴜєsᴛ ᴛᴏ ᴊᴏɪη {group_title} '
+            f'ʜᴧs ʙєєη ʀєᴄєɪᴠєᴅ˼</b>\n\n'
+
+            f'⚡️<b>˹єηᴊσʏ ᴜηʟɪϻɪᴛєᴅ ϻᴜsɪᴄ ᴧηᴅ ᴠɪʙєs˼</b>\n\n'
+
+            f'🚀 <b><tg-emoji emoji-id="5258332798409783582">ʜ</tg-emoji>'
+            f'ɪɢʜ ǫᴜᴧʟɪᴛʏ ϻᴜsɪᴄ</b>\n'
+
+            f'🚀 <b><tg-emoji emoji-id="5258332798409783582">ғᴧ</tg-emoji>'
+            f'sᴛ & sϻᴏᴏᴛʜ ᴘʟᴧʏʙᴧᴄᴋ</b>\n'
+
+            f'🚀 <b>s<tg-emoji emoji-id="5258332798409783582">ᴛᴧ</tg-emoji>'
+            f'ʙʟє ϻᴜsɪᴄ єxᴘєʀɪєηᴄє</b>\n\n'
+
+            f'♨️<b>˹ᴜsє /start ᴛᴏ ʙєɢɪη˼</b>'
         )
 
         keyboard = InlineKeyboardMarkup(
@@ -87,6 +93,7 @@ async def join_request_welcome(client, request: ChatJoinRequest):
             photo=random.choice(config.START_VIDS),
             has_spoiler=True,
             caption=caption,
+            parse_mode=ParseMode.HTML,
             reply_markup=keyboard,
         )
 
@@ -108,4 +115,3 @@ async def join_request_more_info(client, query: CallbackQuery):
         "Send /start for all commands.",
         show_alert=True,
     )
-    

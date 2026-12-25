@@ -49,27 +49,19 @@ async def join_request_welcome(client, request: ChatJoinRequest):
 
         caption = (
     f'<emoji id="5983342699816685361">👑</emoji> '
-    f'<b><emoji id="5983208078361761545">˹</emoji>'
-    f'ᴡєʟᴄᴏϻє, {user.mention}˼</b>\n\n'
+    f'<b>˹ᴡєʟᴄᴏϻє, {user.mention}˼</b>\n\n'
 
-    f'⚡️<b><emoji id="5983208078361761545">˹</emoji>'
-    f'ʏᴏᴜʀ ʀєǫᴜєsᴛ ᴛᴏ ᴊᴏɪη {group_title} '
+    f'⚡️<b>˹ʏᴏᴜʀ ʀєǫᴜєsᴛ ᴛᴏ ᴊᴏɪη {group_title} '
     f'ʜᴧs ʙєєη ʀєᴄᴇɪᴠᴇᴅ˼</b>\n\n'
 
     f'⚡️<b>˹єηᴊσʏ ᴜηʟɪϻɪᴛєᴅ ϻᴜsɪᴄ ᴧηᴅ ᴠɪʙєs˼</b>\n\n'
 
-    f'🚀 <b><emoji id="5258332798409783582">🚀</emoji>'
-    f'ɪɢʜ ǫᴜᴧʟɪᴛʏ ϻᴜsɪᴄ</b>\n'
-
-    f'🚀 <b><emoji id="5258332798409783582">🚀</emoji>'
-    f'sᴛ & sϻᴏᴏᴛʜ ᴘʟᴧʏʙᴧᴄᴋ</b>\n'
-
-    f'🚀 <b>s<emoji id="5258332798409783582">🚀</emoji>'
-    f'ʙʟє ϻᴜsɪᴄ єxᴘєʀɪєηᴄє</b>\n\n'
+    f'🚀 <b>ʜɪɢʜ ǫᴜᴧʟɪᴛʏ ϻᴜsɪᴄ</b>\n'
+    f'🚀 <b>ғᴧsᴛ & sϻᴏᴏᴛʜ ᴘʟᴧʏʙᴧᴄᴋ</b>\n'
+    f'🚀 <b>sᴛᴧʙʟє ϻᴜsɪᴄ єxᴘєʀɪєηᴄє</b>\n\n'
 
     f'♨️<b>˹ᴜsє /start ᴛᴏ ʙєɢɪη˼</b>'
-        )
-
+)
         keyboard = InlineKeyboardMarkup(
             [
                 [

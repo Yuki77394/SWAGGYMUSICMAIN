@@ -51,16 +51,24 @@ async def join_request_welcome(client, request: ChatJoinRequest):
     f'<emoji id="5983342699816685361">👑</emoji> '
     f'<b>˹ᴡєʟᴄᴏϻє, {user.mention}˼</b>\n\n'
 
-    f'⚡️<b>˹ʏᴏᴜʀ ʀєǫᴜєsᴛ ᴛᴏ ᴊᴏɪη {group_title} '
+    f'<emoji id="5983208078361761545">⚡️</emoji>'
+    f'<b>˹ʏᴏᴜʀ ʀєǫᴜєsᴛ ᴛᴏ ᴊᴏɪη {group_title} '
     f'ʜᴧs ʙєєη ʀєᴄᴇɪᴠᴇᴅ˼</b>\n\n'
 
-    f'⚡️<b>˹єηᴊσʏ ᴜηʟɪϻɪᴛєᴅ ϻᴜsɪᴄ ᴧηᴅ ᴠɪʙєs˼</b>\n\n'
+    f'<emoji id="5983208078361761545">⚡️</emoji>'
+    f'<b>˹єηᴊσʏ ᴜηʟɪϻɪᴛєᴅ ϻᴜsɪᴄ ᴧηᴅ ᴠɪʙєs˼</b>\n\n'
 
-    f'🚀 <b>ʜɪɢʜ ǫᴜᴧʟɪᴛʏ ϻᴜsɪᴄ</b>\n'
-    f'🚀 <b>ғᴧsᴛ & sϻᴏᴏᴛʜ ᴘʟᴧʏʙᴧᴄᴋ</b>\n'
-    f'🚀 <b>sᴛᴧʙʟє ϻᴜsɪᴄ єxᴘєʀɪєηᴄє</b>\n\n'
+    f'<emoji id="5258332798409783582">🚀</emoji> '
+    f'<b>ʜɪɢʜ ǫᴜᴧʟɪᴛʏ ϻᴜsɪᴄ</b>\n'
 
-    f'♨️<b>˹ᴜsє /start ᴛᴏ ʙєɢɪη˼</b>'
+    f'<emoji id="5258332798409783582">🚀</emoji> '
+    f'<b>ғᴧsᴛ & sϻᴏᴏᴛʜ ᴘʟᴧʏʙᴧᴄᴋ</b>\n'
+
+    f'<emoji id="5258332798409783582">🚀</emoji> '
+    f'<b>sᴛᴧʙʟє ϻᴜsɪᴄ єxᴘᴇʀɪєηᴄє</b>\n\n'
+
+    f'<emoji id="5803078133515032579">💢</emoji>'
+    f'<b>˹ᴜsє /start ᴛᴏ ʙєɢɪη˼</b>'
 )
         keyboard = InlineKeyboardMarkup(
             [

@@ -79,11 +79,11 @@ STRING5 = getenv("STRING_SESSION5")
 
 # ── Media assets ───────────────────────────────────────────────────────────────
 START_VIDS = [
-"https://files.catbox.moe/598qqr.png",
-"https://files.catbox.moe/n3kva8.jpg",
-"https://files.catbox.moe/66ch9k.png",
-"https://files.catbox.moe/qweeyr.png",
-"https://files.catbox.moe/jqgt9p.png",
+"https://graph.org/file/c2af8f5640bb9c45bf36b-85ea888e8889ad00c3.jpg",
+"https://graph.org/file/7fc0adf3be149a5594bcf-2053d82986de7a4424.jpg",
+"https://graph.org/file/c3ac2bafd53e974dec3b9-0a4cc107b80e3d1fdf.jpg",
+"https://graph.org/file/e8dd5b762dec3c2d900a8-ca6dd935fd74d124b6.jpg",
+"https://graph.org/file/e71a9ae39814c0081f154-e5b8f3083e53028a13.jpg",
 ]
 STICKERS = [
     "CAACAgUAAxkBAAFOuWNqUMj28Rrfpr3APoGQH5oC2qGq7wACwyAAAh7UeVa0AcYt3xU9tzwE",
